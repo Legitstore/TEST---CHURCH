@@ -1,0 +1,208 @@
+
+
+<!-- thread_detail_partial.html -->
+{% comment %} {% for label, msgs in grouped.items %}
+    {% if msgs %}
+    <h6 class="text-muted mt-3">{{ label }}</h6>
+    {% for msg in msgs %}
+    <div class="card my-2 border-0 shadow">
+        <div class="card-body">
+            <div class="d-flex mb-3 align-items-center justify-content-between">
+                <div class="fw-bold"> <span class="text-dark fw-bold">{{ msg.title }}</span> {{ msg.name|default:msg.phone }}</div>
+                <div class="number my-1 text-muted my- border-bottom">
+                    <span>Subject: </span>
+                    <span class="text-dark text-muted fw-bold">{{ msg.subject }}</span>
+                </div>
+            </div>
+
+
+
+            <div>{{ msg.content|safe }}</div>
+
+
+            <div class="mt-3 w-100 border-top" id="msg_contact" style="overflow-x: auto; font-size: 13px;">
+
+                <div class="d-flex align-items-">
+                    <div class="d-flex align-items-start flex-column">
+
+                        <div class="email my-1 text-muted my-2">
+                            <small>Gender: </small>
+                            <small class="text-dark fw-bold">{{ msg.gender }}</small>
+                        </div>
+
+                        <div class="number my-1 text-muted my-2">
+                            <small>State: </small>
+                            <small class="text-dark fw-bold">{{ msg.state }}</small>
+                        </div>
+
+                        <div class="email my-1 text-muted my-2">
+                            <small>City: </small>
+                            <smalll class="text-dark fw-bold">{{ msg.city }}</smalll>
+                        </div>
+
+                    </div>
+
+                    <div class="d-flex align-items-start flex-column ms-3">
+                        <div class="email my-1 text-muted my-2">
+                            <small>Email Address: </small>
+                            <a class="text-dark fw-bold" href="#">{{ msg.email }}</a>
+                        </div>
+
+                        <div class="email my-1 text-muted my-2">
+                            <small>Region: </small>
+                            <small class="text-dark fw-bold">{{ msg.region }}</small>
+                        </div>
+
+
+                        <div class="number my-1 text-muted my-2">
+                            <small>Tel No: </small>
+                            <a class="text-dark fw-bold" href="#">{{ msg.phone }}</a>
+                        </div>
+                    </div>                   
+                </div>
+                
+                <div class="timestamp my-1 d-flex justify-content-end">
+                    
+                    
+                    <small class="text-muted timestamp " style="font-size: 12px;" data-timestamp="{{ msg.created_at|date:'c' }}"></small>
+
+                </div> 
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    {% endif %}
+{% endfor %} {% endcomment %}
+
+
+{% for label, msgs in grouped.items %}
+    {% if msgs %}
+        <h6 class="text-muted mt-3">{{ label }}</h6>
+        {% for msg in msgs %}
+            <div class="card my-2 border-0 shadow">
+                <div class="card-body">
+                    <div class="d-flex mb-3 align-items-center justify-content-between">
+
+                        <div class="fw-bold">
+                            <span class="text-dark fw-bold">{{ msg.title }}</span>
+                            {{ msg.name|default:msg.phone }}
+
+                            {% if msg.get_type == "contact" %}
+                                <span class="badge bg-primary ms-1">Contact Message</span>
+                            {% elif msg.get_type == "prayerrequest" %}
+                                <span class="badge bg-success ms-1">Prayer Request</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="number my-1 text-muted my- border-bottom">
+                            <span>Subject: </span>
+                            <span class="text-dark text-muted fw-bold">{{ msg.subject }}</span>
+                        </div>
+                    </div>
+
+                    <div>{{ msg.content|safe }}</div>
+
+                    <div class="mt-3 w-100 border-top" id="msg_contact" style="overflow-x: auto; font-size: 13px;">
+                        {% comment %} <div class="d-flex align-items-">
+                            <div class="d-flex align-items-start flex-column">
+
+                                <div class="email my-1 text-muted my-2">
+                                    <small>Gender: </small>
+                                    <small class="text-dark fw-bold">{{ msg.gender }}</small>
+                                </div>
+
+                                <div class="number my-1 text-muted my-2">
+                                    <small>State: </small>
+                                    <small class="text-dark fw-bold">{{ msg.state }}</small>
+                                </div>
+
+                                <div class="email my-1 text-muted my-2">
+                                    <small>City: </small>
+                                    <small class="text-dark fw-bold">{{ msg.city }}</small>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-start flex-column ms-3">
+                                <div class="email my-1 text-muted my-2">
+                                    <small>Email Address: </small>
+                                    <a class="text-dark fw-bold" href="#">{{ msg.email }}</a>
+                                </div>
+
+                                <div class="email my-1 text-muted my-2">
+                                    <small>Region: </small>
+                                    <small class="text-dark fw-bold">{{ msg.region }}</small>
+                                </div>
+
+                                <div class="number my-1 text-muted my-2">
+                                    <small>Tel No: </small>
+                                    <a class="text-dark fw-bold" href="#">{{ msg.phone }}</a>
+                                </div>
+                            </div>
+                        </div> {% endcomment %}
+                        <div class="d-flex align-items-">
+                            {% if msg.get_type == "contact" %}
+                                <div class="d-flex align-items-start flex-column">
+
+                                    <div class="email my-1 text-muted my-2">
+                                        <small>Gender: </small>
+                                        <small class="text-dark fw-bold">{{ msg.gender }}</small>
+                                    </div>
+
+                                    <div class="number my-1 text-muted my-2">
+                                        <small>State: </small>
+                                        <small class="text-dark fw-bold">{{ msg.state }}</small>
+                                    </div>
+
+                                    <div class="email my-1 text-muted my-2">
+                                        <small>City: </small>
+                                        <small class="text-dark fw-bold">{{ msg.city }}</small>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex align-items-start flex-column ms-3">
+                                    <div class="email my-1 text-muted my-2">
+                                        <small>Email Address: </small>
+                                        <a class="text-dark fw-bold" href="mailto:{{ msg.email }}">{{ msg.email }}</a>
+                                    </div>
+
+                                    <div class="email my-1 text-muted my-2">
+                                        <small>Region: </small>
+                                        <small class="text-dark fw-bold">{{ msg.region }}</small>
+                                    </div>
+
+                                    <div class="number my-1 text-muted my-2">
+                                        <small>Tel No: </small>
+                                        <a class="text-dark fw-bold" href="tel:{{ msg.phone }}">{{ msg.phone }}</a>
+                                    </div>
+                                </div>
+
+                            {% elif msg.get_type == "prayerrequest" %}
+                                <div class="d-flex align-items-start flex-column">
+                                    <div class="email my-1 text-muted my-2">
+                                        <small>Email: </small>
+                                        <a class="text-dark fw-bold" href="mailto:{{ msg.email }}">{{ msg.email|default:"N/A" }}</a>
+                                    </div>
+
+                                    <div class="location my-1 text-muted my-2">
+                                        <small>Location: </small>
+                                        <small class="text-dark fw-bold">{{ msg.location|default:"N/A" }}</small>
+                                    </div>
+
+                                    <div class="number my-1 text-muted my-2">
+                                        <small>Phone: </small>
+                                        <a class="text-dark fw-bold" href="tel:{{ msg.phone }}">{{ msg.phone|default:"N/A" }}</a>
+                                    </div>
+                                </div>
+                            {% endif %}
+                        </div>
+
+
+                        <div class="timestamp my-1 d-flex justify-content-end">
+                            <small class="text-muted timestamp" style="font-size: 12px;" data-timestamp="{{ msg.created_at|date:'c' }}"></small>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endfor %}

@@ -1,0 +1,16 @@
+
+
+<div class="modal" id="dynamicModal">
+    <div class="card audio_card m-auto z-3 modal-card border-0 rounded-0 shadow w-50">
+        <div class="d-flex align-items-center justify-content-between card-header">
+            <h3 class="modal-title">Edit Details</h3>
+            <button type="button" class="btn btn-danger btn-sm px-4 close-modal">
+                <span class="bi bi-x-lg"></span>
+            </button>
+        </div>
+        <div class="card-body" id="modalContent">
+            <!-- AJAX content goes here -->
+            {{ about_form.media }}
+        </div>
+    </div>
+</div>

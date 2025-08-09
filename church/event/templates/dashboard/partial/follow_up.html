@@ -1,0 +1,51 @@
+{% load static %}
+
+<div class="col-md-6 col-sm-12 mb-1">
+    <div class="card up_coming_card rounded-0 shadow border-0 bg-white">
+        <div class="card-header d-flex align-items-center justify-content-between">
+            <h5 class="card-title">
+                My pending follow up this month
+            </h5>
+            <a href="{% url 'new_converts' %}" class="btn btn-sm btn-secondary">
+                View All
+            </a>
+        </div>
+
+        <div class="card-body  p-0">
+            <!-- ONE -->
+            {% for member in new_converts %}
+            <div class="up_coming_bg d-flex align-items-start justify-content-between p-3 border-bottom convert-row" >
+                <div class="d-flex flex-column">
+                    <span class="text-info">
+                        {{ member.first_name|capfirst }} {{ member.last_name|capfirst }}
+                    </span>
+
+                    {% comment %} <span class="">
+                        {{ member.created_at|date:"d-m-Y" }}
+                    </span> {% endcomment %}
+                    <small class="timestamp"  data-timestamp="{{ member.created_at|date:'c' }}"></small>
+
+                    <span class="">
+                        {{ member.phone }}
+                    </span>
+
+                </div>
+                
+                <div class="d-flex flex-column align-items-end">
+                    <div class="">
+                        <a href="{% url 'new_converts' %}" class="btn btn-sm btn-outline-secondary px-4"  onclick="event.stopPropagation();">
+                            <div class="bi bi-check-lg"></div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+                <div class="p-3 text-muted">No new converts in the last 2 weeks.</div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+
+

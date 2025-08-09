@@ -1,0 +1,115 @@
+{% load static %}
+<section class="sidebar" id="sidebar">
+    <div class="brand-name p-3 border-bottom text-center d-flex align-items-center justify-content-between">
+        <a class="text-decoration-none text-white" href="{% url 'index' %}" >
+            <div class=" d-flex align-items-center justify-content-center flex-column">
+                <h4 class="fw-bold ">LFC OVWOR</h4>
+                <img src="{% static 'images/lfc_logo.png' %}" width="40" alt="" class="brand_img">
+            </div>
+        </a>
+
+        <div class="close_icon float-end" id="closeToggle">
+            <div class="bi bi-x-lg"></div>
+        </div>
+    </div>
+
+    <nav class="nav flex-column">
+            <div class="nav_item mb-2">
+
+            <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}" href="{% url 'dashboard' %}">
+                <span class="nav_icon bi bi-house-door-fill"></span>
+                <span class="nav_text">Dashboard</span>
+            </a>
+        </div>
+        <div class="nav_item mb-2">
+            <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'forms_view' %}active{% endif %}" href="{% url 'forms_view' %}">
+                <span class="nav_icon bi bi-ui-checks-grid"></span>
+                <span class="nav_text">Forms</span>
+            </a>
+        </div>
+
+        <div class="nav_item mb-2">
+            <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'pastors' %}active{% endif %}" href="{% url 'pastors' %}">
+                <span class="nav_icon fa fa-user-tie"></span>
+                <span class="nav_text">Pastors</span>
+            </a>
+        </div>
+
+        <div class="nav_item mb-2">
+            <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'notifications' %}active{% endif %}" href="{% url 'notifications' %}">
+                <div class="position-relative">
+                    {% if notify_count > 0 %}
+                        <span class="nav_count" id="note_total_count">{{ notify_count }}</span>
+                    {% endif %}
+                    <span class="nav_icon bi bi-bell-fill"></span>
+                </div>
+                <span class="nav_text">Notification</span>
+            </a>
+        </div>
+
+        <div class="nav_item mb-2">
+             <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'workers' %}active{% endif %}" href="{% url 'workers' %}">
+                <span class="nav_icon fa fa-users-viewfinder"></span>
+                <span class="nav_text">Workers</span>
+            </a>
+        </div>
+
+        <div class="nav_item mb-2"> 
+            <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'messages' %}active{% endif %}" href="{% url 'messages' %}">
+                <div class="position-relative">
+                    {% if contact_unseen > 0 %}
+                        <span class="nav_count" id="side_total_counting">{{ contact_unseen }}</span>
+                    {% endif %}
+                    
+                    <span class="nav_icon bi bi-envelope-fill"></span>
+                </div>
+                
+                <span class="nav_text">Messages</span>
+            </a>
+        </div>
+
+        <div class="nav_item mb-2">
+            <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'all_members' %}active{% endif %}" href="{% url 'all_members' %}">
+                <span class="nav_icon fa fa-users"></span>
+                <span class="nav_text">All Members</span>
+            </a>
+        </div>
+
+        <div class="nav_item mb-2">
+            <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'new_converts' %}active{% endif %}" href="{% url 'new_converts' %}">
+                <span class="nav_icon bi bi-people-fill"></span>
+                <span class="nav_text">New Coverts</span>
+            </a>
+        </div>
+        <div class="nav_item mb-2">
+            <a class="nav-link ps-4" href="#">
+                <span class="nav_icon bi bi-bank"></span>
+                <span class="nav_text">Online Giving</span>
+            </a>
+        </div>
+
+        <div class="nav_item mb-2">
+            <a class="nav-link ps-4 " href="#">
+                <span class="nav_icon bi bi-cash-coin"></span>
+                <span class="nav_text">Offering</span>
+            </a>
+        </div>
+
+        <div class="mt-4 border-top">
+            <div class="nav_item" style="margin-bottom: -10px;">
+                <a class="nav-link ps-4" href="#">
+                    <span class="nav_icon bi bi-gear"></span>
+                    <span class="nav_text">Settings</span>
+                </a>
+            </div>
+            {% if request.user.is_authenticated %}
+            <div class="nav_item" style="margin-bottom: -10px;">
+                <a class="nav-link ps-4 " href="{% url 'logout' %}">
+                    <span class="nav_icon bi bi-box-arrow-right"></span>
+                    <span class="nav_text">Logout</span>
+                </a>
+            </div>
+            {% endif %}
+        </div>
+    </nav>
+</section>

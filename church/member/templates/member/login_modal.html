@@ -1,0 +1,258 @@
+
+{% comment %} <div class="modal" id="loginModal">
+    <div class="card bg-dark-subtle m-auto login-card modal-card border-0 rounded-0 shadow " style="display: block;">
+        <div class="d-flex align-items-center justify-content-between card-header">
+            <h3 class="">Login Details</h3>
+            <a href="javascript:void(0);" class="btn btn-sm btn-danger  px-4 close-modal">
+                <span class="bi bi-x-lg"></span>
+            </a>
+        </div>
+        <div class="card-body">
+            <form action="#" method="post">
+               {% csrf_token %}
+               
+                {{ login_form }}
+
+                <div class="mb-3 w-100">
+                    <button type="submit" name="submit_login" class="w-100 btn btn-secondary">
+                        Login
+                    </button>
+                </div>
+                <div class="mb-3">
+                    <span class="text-secondary">
+                        Don't have an account? 
+                        <a href="#" id="switchToSignup">Sign Up</a>
+                    </span>
+                    <a href="" class="float-end" onclick="event.stopPropagation();">Forget Password</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card bg-dark-subtle m-auto signup-card modal-card border-0 rounded-0 shadow " style="display: none; height: 90vh; overflow-y: auto;">
+        <div class="d-flex align-items-center justify-content-between card-header">
+            <h3 class="">Registration</h3>
+            <a href="javascript:void(0);" class="btn btn-sm btn-danger px-4 close-modal">
+                <span class="bi bi-x-lg"></span>
+            </a>
+        </div>
+        <div class="card-body">
+            <form action="#" method="post" class="row g-1">
+                {% csrf_token %}
+                
+                <div class="col-12">
+                    <span>Username</span>
+                    {{ signup_form.username }}
+                </div>
+
+                <div class="col-6">
+                    <span>First Name</span>
+                    {{ signup_form.first_name }}
+                </div>
+
+                <div class="col-6">
+                    <span>Last Name</span>
+                    {{ signup_form.last_name }}
+                </div>
+
+                <div class="col-12">
+                    <span>Email</span>
+                    {{ signup_form.email }}
+                </div>
+
+                <div class="col-6">
+                    <span>Password</span>
+                    {{ signup_form.password1 }}
+                </div>
+
+                <div class="col-6">
+                    <span>Confirm Password</span>
+                    {{ signup_form.password2 }}
+                </div>
+
+                <div class="mb-3 w-100">
+                    <button type="submit" name="submit_reg" class="w-100 btn btn-secondary">
+                        Create Account
+                    </button>
+                </div>
+                <div class="mb-3">
+                    <span class="text-secondary">
+                        Already have an account? 
+                        <a href="#" id="switchToLogin">Login</a>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+ {% endcomment %}
+
+
+
+<div class="modal" id="loginModal">
+    <div class="card bg-dark-subtle m-auto login-card modal-card border-0 rounded-0 shadow " style="display: block;">
+        <div class="d-flex align-items-center justify-content-between card-header">
+            <h3 class="">Login Details
+                {% for msg in messages %}
+                    <div class="alert alert-info">{{ msg }}</div>
+                {% endfor %}
+            </h3>
+            <a href="javascript:void(0);" class="btn btn-sm btn-danger px-4 close-modal">
+                <span class="bi bi-x-lg"></span>
+            </a>
+        </div>
+        <div class="card-body">
+            <form action="{% url 'login' %}" method="post">
+                <input type="hidden" name="submit_login" value="1" />
+                {% if signup_success %}
+                    <input type="hidden" id="signupSuccessMarker" value="1">
+                {% endif %}
+
+               {% csrf_token %}
+                <div class="">
+                    <span>Username</span>
+                    {{ login_form.username }}
+                    {% for error in login_form.username.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                    {% endfor %}
+                </div>
+                <div class="">
+                    <span>Password</span>
+                    {{ login_form.password }}
+                    {% for error in login_form.password.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                    {% endfor %}
+                </div>
+               {% comment %} {{ login_form.as_p }} {% endcomment %}
+               {% if login_form.non_field_errors %}
+                    {% for error in login_form.non_field_errors %}
+                        <div class="alert alert-danger py-1 small">{{ error }}</div>
+                    {% endfor %}
+                {% endif %}
+
+                <div class="mb-3 w-100">
+                    <button type="submit" name="submit_login" class="w-100 btn btn-secondary">
+                        Login
+                    </button>
+                </div>
+                <div class="mb-3">
+                    <span class="text-secondary">
+                        Don't have an account? 
+                        <a href="#" class="fs-6" id="switchToSignup">Sign Up</a>
+                    </span>
+                    <a href="#" class="float-end">Forget Password</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="card m-auto bg-dark-subtle signup-card modal-card border-0 rounded-0 shadow" style="display: none;">
+        <div class="d-flex align-items-center justify-content-between card-header">
+            <h3 class="">Registration 
+                {% if signup_success and created_user %}
+                    <div class="alert alert-success">
+                        Account created for <strong>{{ created_user }}</strong>. Please log in.
+                    </div>
+                {% endif %}
+
+            </h3>
+            <a href="javascript:void(0);" class="btn btn-sm btn-danger px-4 close-modal">
+                <span class="bi bi-x-lg"></span>
+            </a>
+        </div>
+        <div class="card-body">
+            <form id="signup-form" action="{% url 'login' %}" method="post" class="row g-1">
+                {% csrf_token %}
+                {% if signup_success %}
+                    <input type="hidden" id="signupSuccessMarker" value="1">
+                {% endif %}
+
+
+                <div class="col-12">
+                    <span>Username</span>
+                    {{ signup_form.username }}
+                    {% for error in signup_form.username.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="col-6">
+                    <span>First Name</span>
+                    {{ signup_form.first_name }}
+                    {% for error in signup_form.first_name.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="col-6">
+                    <span>Last Name</span>
+                    {{ signup_form.last_name }}
+                    {% for error in signup_form.last_name.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="col-12">
+                    <span>Email</span>
+                    {{ signup_form.email }}
+                    {% for error in signup_form.email.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="col-6">
+                    <span>Password</span>
+                    {{ signup_form.password1 }}
+                    {% for error in signup_form.password1.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="col-6">
+                    <span>Confirm Password</span>
+                    {{ signup_form.password2 }}
+                    {% for error in signup_form.password2.errors %}
+                        <small class="text-danger d-block">{{ error }}</small>
+                    {% endfor %}
+                </div>
+
+                <div class="mb-3 w-100">
+                    <button type="submit" name="submit_reg" class="w-100 btn btn-secondary">
+                        Create Account
+                    </button>
+                </div>
+                <div class="mb-3">
+                    <span class="text-secondary">
+                        Already have an account? 
+                        <a href="#" class="fs-6"  id="switchToLogin">Login</a>
+                    </span>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+
+
+{% if signup_success %}
+    <div data-signup-success="true"></div>
+{% endif %}
+
+
+{% comment %} {% if signup_success %}
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const loginCard = document.querySelector('.login-card');
+        const signupCard = document.querySelector('.signup-card');
+        if (loginCard && signupCard) {
+            loginCard.style.display = 'block';
+            signupCard.style.display = 'none';
+        }
+    });
+</script>
+{% endif %} {% endcomment %}
+
+{% comment %} <script>
+    window.signupSuccess = {{ signup_success|yesno:"true,false" }};
+</script> {% endcomment %}
+

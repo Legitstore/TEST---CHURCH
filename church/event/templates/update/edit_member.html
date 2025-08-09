@@ -1,0 +1,41 @@
+
+
+
+{% if member %}
+
+
+
+<form method="post" class="row g-1" action="{% url 'edit_member' member.pk %}" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="col-6">
+        <div class="mb-3"><span>First Name</span>{{ member_form.first_name }}</div>
+    </div>
+
+    <div class="col-6">
+        <div class="mb-3"><span>Last Name</span>{{ member_form.last_name }}</div>
+    </div>
+
+    <div class="col-6">
+        <div class="mb-3"><span>Title</span>{{ member_form.title }}</div>
+    </div>
+
+    <div class="col-6">
+        <div class="mb-3"><span>Gender</span>{{ member_form.gender }}</div>
+    </div>
+
+    <div class="mb-3"><span>Phone</span>{{ member_form.phone }}</div>
+
+    {% comment %} <div class="mb-3"><span>Facebook Link</span>{{ member_form.facebook_url }}</div> {% endcomment %}
+
+    <div class="mb-3"><span>Upload Image</span>{{ member_form.image }}</div>
+
+    <div class="mb-3"><span>Is Workers ? <br> If Yes, check the box / No blank</span> {{ member_form.is_worker }}</div>
+
+    <div class="mb-3"><span>Position</span>{{ member_form.position }}</div>
+
+    <div class="mb-3 w-100">
+        <button type="submit" class="w-100 btn btn-secondary">Upload</button>
+    </div>
+</form>
+
+{% endif %}

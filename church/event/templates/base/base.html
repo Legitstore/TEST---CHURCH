@@ -1,0 +1,196 @@
+<!doctype html>
+{% load static %}
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %} Home {% endblock title %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-4Q6Gf2aSP4eDXB8Miphtr37CMZZQ5oXLH2yaXMJ2w8e2ZtHTl7GptT4jmndRuHDT" crossorigin="anonymous">
+
+    <!-- BOOSTRAP ICON CDN -->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+    <!-- FONT AWESOME CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- ALERTIFY JS CSS -->
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/alertify.min.css" />
+    <!-- Default theme -->
+    <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/css/themes/default.min.css" />
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.3/themes/base/jquery-ui.css">
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <!-- Plyr CSS -->
+    <link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+
+    
+    <!-- CUSTOM CSS LINK -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/about.css' %}">
+    <link rel="stylesheet" href="{% static 'css/sermon.css' %}">
+    <link rel="stylesheet" href="{% static 'css/giving.css' %}">
+    <link rel="stylesheet" href="{% static 'css/contact.css' %}">    
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/request.css' %}">
+    <link rel="stylesheet" href="{% static 'css/media.css' %}">
+    <link rel="stylesheet" href="{% static 'css/autocomplete.css' %}">
+
+    <!-- jQuery & Autocomplete -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.13.2/themes/base/jquery-ui.css">
+
+  </head>
+  <body>
+
+    
+    {% include "layout/modal.html" %}
+    
+    {% block content %}
+      
+    {% endblock content %}
+    
+    
+    {% include "member/login_modal.html" %}
+    <div id="modalContainer"></div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.6/dist/js/bootstrap.bundle.min.js" integrity="sha384-j1CDi7MgGQ12Z7Qab0qlWQ/Qqz24Gc6BM0thvEMVjHnfYGF0rmFCozFSxQBxwHKO" crossorigin="anonymous"></script>
+
+     <!-- Alertify JavaScript -->
+    <script src="//cdn.jsdelivr.net/npm/alertifyjs@1.13.1/build/alertify.min.js"></script>
+    
+    
+    <div id="alert-messages" data-messages="{% for msg in messages %}{{ msg|escapejs }}|{% endfor %}"></div>
+   
+    <script>
+       alertify.set('notifier', 'position', 'top-center');
+       var messages = document.getElementById('alert-messages').getAttribute('data-messages').split('|');
+       messages.forEach(function(msg) {
+           if (msg) {
+               alertify.success(msg);
+           }
+       });
+    </script>
+
+    {% comment %} SEARCH AUTOCOMPLETE FUNCTION {% endcomment %}
+    <script>
+      
+
+       $(function() {
+        $("#search").autocomplete({
+            source: "{% url 'autocomplete' %}",
+            minLength: 1
+        });
+      });
+    </script>
+
+
+
+    {% comment %} ====== This script is used to highlight a specific message in the sidebar if a query parameter is present. It adds a blinking effect to the message card for better visibility. ====== {% endcomment %}
+
+    <script>
+
+      {% comment %} document.addEventListener("DOMContentLoaded", function () {
+          const urlParams = new URLSearchParams(window.location.search);
+          const phone = urlParams.get('phone');
+
+          if (phone) {
+              const matchCard = Array.from(document.querySelectorAll('.message-preview'))
+                  .find(card => {
+                      const onclick = card.getAttribute('onclick');
+                      return onclick && onclick.includes(phone);
+                  });
+
+              if (matchCard) {
+                  matchCard.classList.add('flash-highlight');
+
+                  // Remove after a few seconds if you want it to stop
+                  setTimeout(() => {
+                      matchCard.classList.remove('flash-highlight');
+                  }, 3000);
+                  
+              }
+          }
+      });  {% endcomment %}
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const phone = new URLSearchParams(window.location.search).get('phone');
+        const shouldHighlight = sessionStorage.getItem('triggerHighlight');
+
+        if (phone && shouldHighlight) {
+            const matchCard = Array.from(document.querySelectorAll('.message-preview'))
+                .find(card => {
+                    const onclick = card.getAttribute('onclick');
+                    return onclick && onclick.includes(phone);
+                });
+
+            if (matchCard) {
+                matchCard.classList.add('flash-highlight');
+
+                setTimeout(() => {
+                    matchCard.classList.remove('flash-highlight');
+                }, 3000);
+
+                // Remove the flag so it doesn’t trigger again on refresh
+                sessionStorage.removeItem('triggerHighlight');
+            }
+        }
+      });
+
+
+    </script> 
+
+
+    {% comment %} ========= FUNCTION TO OPEN PRAYER REQUEST PAGE  =========  {% endcomment %}
+    <script>
+        function openMiniBrowser(event, url) {
+            event.preventDefault(); // stop normal link navigation
+
+            window.open(
+                url,                 // URL to open
+                'MiniBrowser',       // Window name
+                'width=500,height=600,top=100,left=200,resizable=yes,scrollbars=yes'
+            );
+        }
+    </script>
+
+    {% comment %} FUNCTION TO GET THE USER NAME WHILE FILLING OUT THE FORM  {% endcomment %}
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const nameInput = document.getElementById("nameInput");
+            const prayerText = document.getElementById("prayerText");
+
+            nameInput.addEventListener("input", function () {
+                const name = nameInput.value.trim();
+                if (name) {
+                    prayerText.textContent = `${name}, What is your prayer request?`;
+                } else {
+                    prayerText.textContent = `What is your prayer request?`;
+                }
+            });
+        });
+    </script>
+
+    <!-- Plyr JS -->
+    <script src="https://cdn.plyr.io/3.7.8/plyr.polyfilled.js"></script>
+ 
+
+    <script src="{% static 'js/about_script.js' %}"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/contact_script.js' %}"></script>
+    <script src="{% static 'js/giving_script.js' %}"></script>
+    <script src="{% static 'js/media_center.js' %}"></script>
+    <script src="{% static 'js/modal.js' %}"></script>
+    <script src="{% static 'js/time_stamp.js' %}"></script>
+    <script src="{% static 'js/thread_script.js' %}"></script>
+    <script src="{% static 'js/request_script.js' %}"></script>
+    <script src="{% static 'js/notify_script.js' %}"></script>
+   
+    <script src="{% static 'js/script.js' %}"></script>
+
+    <script src="{% static 'js/login_script.js' %}"></script>
+  </body>
+</html>

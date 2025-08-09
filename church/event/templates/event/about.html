@@ -1,0 +1,235 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block title %} About Lfc Ovwor {% endblock title %}
+
+{% block content %}
+    {% include "inc/navbar_about.html" %}
+    {% include "layout/chat.html" %}
+
+
+    <!-- ? ABOUT SECTION -->
+    <section class="about" id="about">
+        <div class="overlay"></div>
+        <blockquote class="">
+
+            <div class="py-3 text-center text-uppercase " style="background: #ccc;">
+                <h2 class="fs-3 fw-bold">about us</h2>
+            </div>
+
+
+
+            <div class="container-lg pt-3">
+                <div class="row justify-content-center">
+                    <div class="col-lg-12 col-md-10 col-sm-11 bg-light">
+
+
+                        <div class="p-3 pb-2">
+                            <h4 class="text-capitalize fw-bold text-dark">Welcome to Winners Chapel International ovwor!
+                            </h4>
+                        </div>
+
+
+                        <div class="row g-1">
+                            <div class="col-md-8 col-sm-12">
+                                <div class="card rounded-0 border-0 mb-md-5">
+                                    <div class="card-body">
+                                        <div class="text_wrap pb-5">
+                                            {% if posts %}
+                                                {% for post in posts %}
+                                                    <div class="text_content   text-muted" align="justify">
+                                                        {{ post.content|safe }}
+                                                    </div>
+
+                                                    {% if request.user.is_authenticated and request.user.is_superuser %}
+                                                        <div class="btn-group my-3 float-end">
+                                                            <a href="{% url 'edit_post' post.pk %}" class="btn btn-success editBtn" data-action="edit">Edit</a>
+                                                            <a href="{% url 'delete_post' post.pk %}" class="btn btn-danger editBtn"  data-action="delete">Delete</a>
+                                                        </div>
+                                                    {% endif %}
+                                                {% endfor %}
+
+                                                    <div class="text_content text-muted" align="justify">
+                                                        <b>{{ posts.0.pastor_name }}</b>
+                                                        <br>Resident Pastor
+                                                    </div>
+                                            {% endif %}
+                                            
+                                        </div>
+
+                                        <!-- ?ELDERS -->
+                                        {% include "about/about_members.html" %}
+                                        
+
+                                        <!--? MINISTER -->
+                                        {% include "about/about_members_minister.html" %}
+                                        
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- ? SECTION 2 -->
+                            <div class="col-md-4 col-sm-12">
+                                <div class="card border-0 bg-transparent">
+                                    <div class="card-body">
+                                        <div class="row g-5">
+                                            <div class="col-12 border-bottom">
+                                                <div class="section_two_about position-relative p-3 ">
+                                                    <h2 class="header">Search</h2>
+                                                    <div class="mt-3">
+                                                        <form action="#" class="" method="post">
+                                                            <div class="input-group">
+                                                                <input type="search" class="form-control"
+                                                                    placeholder="Search">
+                                                                <button type="button"
+                                                                    class="input-group-text btn btn-secondary">Search</button>
+                                                            </div>
+
+
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12 border-bottom">
+                                                <div class="section_two_about position-relative p-3 ">
+                                                    <h2 class="header">Weekly Activities/ Programmes</h2>
+                                                    <div class="mt-3">
+                                                        <sup class="">
+                                                            Worship with us at No 35 Ilaro Road, Ovwor-Olomu, Ughelli
+                                                            South,
+                                                        </sup>
+                                                        <div class="my-2">
+                                                            <small class="">
+                                                                <small class="fw-bold pe-1">Sunday : </small> 9<sup
+                                                                    class="">AM
+                                                                </sup> - 12:30<sup class="">PM</sup>
+                                                            </small>
+                                                        </div>
+                                                        <div class="my-2">
+                                                            <small class="">
+                                                                <small class="fw-bold pe-1">Wednesday : </small> 5<sup
+                                                                    class="">PM </sup> - 6:30<sup class="">PM</sup>
+                                                            </small>
+                                                        </div>
+                                                        <div class="my-2">
+                                                            <small class="">
+                                                                <small class="fw-bold pe-1">Saturday : Home Cell</small>
+                                                                5<sup class="">PM </sup> - 6:30<sup class="">PM</sup>
+                                                            </small>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12  border-bottom">
+                                                <div class="section_two_about position-relative p-3">
+                                                    <h2 class="header">christian quotes</h2>
+                                                    <div class="mt-4">
+                                                        Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nisi
+                                                        iure ut
+                                                        libero ex. Perferendis, ipsa eligendi, ratione sapiente deserunt
+                                                        inventore saepe quos eveniet repellendus voluptas dolorum atque
+                                                        accusamus! Amet, hic!
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                            <div class="col-12  border-bottom">
+                                                <div class="section_two_about position-relative p-3">
+                                                    <h2 class="header">lessons categories</h2>
+                                                    <div class="mt-4">
+                                                        <form action="#" method="post">
+                                                            <div class="my-2">
+                                                                <select class="form-select" required>
+                                                                    <option selected disabled value="">Select Category
+                                                                    </option>
+                                                                    <option>Prayers</option>
+                                                                    <option>Sunday Teaching</option>
+                                                                    <option>Baptism</option>
+                                                                    <option>Believers Foundation Class</option>
+                                                                </select>
+                                                            </div>
+                                                        </form>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+
+                                            {% include "about/about_carousel.html" %}
+                                            
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+                        <!-- ? MISSION STATEMENT -->
+                        <div class="mission_statement  mb-5">
+                            <div class="row justify-content-center">
+                                <div class="col-lg-12 col-md-9  col-sm-10">
+                                    <div class="">
+                                        <div class="border-bottom text-center pt-3">
+                                            <h2 class="text-center mission_header">MISSION STATEMENT</h2>
+                                        </div>
+                                        <div class="my-3 mandate">
+                                            <p class="">Our Mandate for ministry was received from the LORD Himself in
+                                                an
+                                                18-hour
+                                                vision. During this vision, a commission was received from the LORD to
+                                                liberate
+                                                mankind
+                                                in all facets of human existence, to restore broken destinies, and to
+                                                bring
+                                                healing to
+                                                the sick and brokenhearted.</p>
+                                        </div>
+
+                                        <div class="py-4">
+                                            <div class="fw-bold">This was the Divine mandate received from the LORD:
+                                            </div>
+
+                                            <p class="pt-3">“The hour has come to liberate the world from all
+                                                oppressions of the
+                                                devil
+                                                through the preaching of the word of faith, and I am sending you to
+                                                undertake
+                                                this
+                                                task.”</p>
+                                        </div>
+
+                                        <div class="pt-">
+                                            <p class="">Today, testimonies of liberation through our messages, books,
+                                                tapes,
+                                                magazines
+                                                and other periodicals are most humbling. The word of faith is working
+                                                like fire
+                                                for the
+                                                liberation of mankind across the nations.</p>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+
+            
+            <!-- !ABOUT FOOTER -->
+            {% include "layout/about_footer.html" %}
+        </blockquote>
+    </section>
+    
+{% endblock content %}

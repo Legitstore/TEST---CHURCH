@@ -1,0 +1,13 @@
+
+
+{% if series %}
+<form action="{% url 'edit_series' series.pk %}" class="sermon-forms" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3"><span>Sermon Tile</span>{{ series_form.title }}</div>
+    <div class="mb-3"><span>Select Sermon Date</span>{{ series_form.date }}</div>
+    <div class="mb-3"><span>Upload Sermon Image</span>{{ series_form.image }}</div>
+    
+
+    <button type="submit" class="btn btn-secondary w-100">Update Series</button>
+</form>
+{% endif %}

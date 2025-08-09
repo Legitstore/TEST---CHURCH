@@ -1,0 +1,67 @@
+{% load static %}
+<nav class="navbar navbar-expand-lg navbar-dark bg-transparent custom_navbar fixed-top z-3">
+    <div class="container-lg">
+        <a class="navbar-brand" href="{% url 'index' %}">
+            <div class="d-flex align-items-center">
+                <img src="{% static 'images/lfc_logo.png' %}" class="logo_img d-none d-md-block">
+                <div class="d-flex flex-column">
+                    <span class="logo_text">winners' chapel int'l</span>
+                    <span class="logo_text" style="margin-top: -13px;">ovwor</span>
+                </div>
+            </div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+            data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+            aria-label="Toggle navigation">
+            <span class="custom_icon text-uppercase fs-6 fw-bold p-2 rounded-2">
+                Menu
+            </span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link {% if request.resolver_match.url_name == 'index' %}active{% endif %}" href="{% url 'index' %}">Home</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                        aria-expanded="false">
+                        About
+                        <i class="bi bi-caret-down-fill"></i>
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                        <li><a class="dropdown-item" href="">Ministry Ovwor</a></li>
+                        <li><a class="dropdown-item" href="{% url 'ministry' %}">Ministry Int'l</a></li>
+                    </ul>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="">Media Center</a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link" href="">Online Giving</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="">Contact Us</a>
+                </li>
+
+                
+
+                
+                {% if request.user.is_authenticated and not request.user.is_staff %}
+                <li class="nav-item">
+                    <a class="nav-link" href="" target='_blank'>Admin dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link"   href="{% url 'logout' %}">Logout</a>
+                </li>
+                {% elif not request.user.is_authenticated %}
+                <li class="nav-item">
+                    <a class="nav-link" id="btnOpenLoginForm" href="javascript:void(0);" data-url="{% url 'login' %}">Login</a>
+                </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

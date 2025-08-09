@@ -1,0 +1,11 @@
+
+
+{% if tube %}
+<form action="{% url 'edit_tube' tube.pk %}" class="sermon-forms" method="post" enctype="multipart/form-data" id="tubeEditForm">
+    {% csrf_token %}
+    <div class="mb-3"><span>Sermon Title</span>{{ tube_form.title }}</div>
+    <div class="mb-3"><span>Sermon Video</span>{{ tube_form.video }}</div>
+    <div class="mb-3"><span>Url Link</span>{{ tube_form.watch_link }}</div>
+    <button type="submit" class="btn btn-secondary w-100">Update Video</button>
+</form>
+{% endif %}

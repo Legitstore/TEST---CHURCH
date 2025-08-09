@@ -1,0 +1,25 @@
+
+
+{% if item %}
+
+<form action="{% url 'edit_carousel_item' item.pk %}" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="mb-3"><span>Text content on display (1)</span>{{ form.text1 }}</div>
+    <div class="mb-3"><span>Text content on display (2)</span>{{ form.text2 }}</div>
+
+    <div class="mb-3">
+        <span>Upload video / image</span>
+        {% if form.media %}
+            {{ form.media }}
+        {% else %}
+            <input type="file" class="form-control border-secondary" name="media">
+        {% endif %}
+    </div>
+
+    <div class="mb-3 w-100">
+        <button type="submit" class="w-100 btn btn-secondary">
+            Upload Carousel
+        </button>
+    </div>
+</form>
+{% endif %}

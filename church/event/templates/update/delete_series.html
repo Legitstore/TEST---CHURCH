@@ -1,0 +1,18 @@
+
+
+
+<form method="post" action="{% url 'delete_series' series.pk %}">
+    {% csrf_token %}
+
+    <div class="alert alert-secondary text-center" role="alert">
+        <h5 class="mb-3"><b>Are you sure you want to delete  Details ?</b></h5>
+
+         <strong>{{ series.title }} </strong>
+         
+    </div>
+    
+
+    <div class="mb-3 w-100">
+        <button type="submit" class="w-100 btn btn-secondary">Confirm</button>
+    </div>
+</form>

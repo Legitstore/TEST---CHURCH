@@ -1,0 +1,45 @@
+
+{% load static %}
+<div class="col-md-4 col-sm-12">
+    <div class="card form_card" style="height: 70vh; overflow-y: auto;">
+        <h3 class="card-header text-capitalize text-center">messages list</h3>
+        <div class="card-body ">
+
+            <div class="row justify-content-center align-items-center g-2">
+                
+                {% for msg in latest_messages %}
+                    <div class="card message-preview mb-2" style="cursor: pointer;"  onclick="loadThread('{{ msg.phone }}')">
+
+
+                        <div class="card-body p-2">
+                            <div class="d-flex justify-content-between">
+                                <strong>
+                                    {{ msg.name|default:msg.phone }}
+                                    {% if msg.get_type == "contact" %}
+                                        <span class="badge bg-primary">Contact Message</span>
+                                    {% elif msg.get_type == "prayerrequest" %}
+                                        <span class="badge bg-success">Prayer Request</span>
+                                    {% endif %}
+                                </strong>
+
+                                <small class="text-muted timestamp" style="font-size: 12px;" data-timestamp="{{ msg.created_at|date:'c' }}"></small>
+
+                                
+                            </div>
+                            {% if msg.unseen_count > 0 %}
+                                <span class="msg_count float-end">{{ msg.unseen_count }}</span>
+                            {% endif %}
+                            {{ msg.content|truncatechars:60 }}
+                            <a href="{% url 'delete_message' msg.pk %}" class="btn badge  btn-sm btn-danger editBtn float-end" data-action="delete">Delete</a>
+                        </div>
+                    </div>
+                {% empty %}
+                    <span class="text-capitalize text-center">no messages yet</span>
+                {% endfor %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+

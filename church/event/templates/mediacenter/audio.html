@@ -1,0 +1,101 @@
+
+{% load static %}
+
+{% for series in all_series %}
+    <div class="col-lg-3 col-md-6 col-sm-12 mb-3" style="cursor: pointer;">
+        <!-- SERIES CARD HEADER -->
+        <div class="card mb-3 bg-transparent rounded-0" id="sermonSelector">
+            <div class="row">
+                <div class="col-2 audio_border d-flex align-items-center justify-content-center">
+                    <div class="bi bi-plus fs-2 ps-2"></div>
+                    <div class="bi bi-dash fs-2 ps-2" style="display: none;"></div>
+                    
+                </div>
+                <div class="col-10">
+                    <div class="card-body p-1">
+                        {% if request.user.is_authenticated and request.user.is_superuser %}
+                        <div class="btn-group mt-3"  onclick="event.stopPropagation();">
+                            <a  href="{% url 'edit_series' series.pk %}" class="btn btn-secondary badge editBtn" data-action="edit">Edit</a>
+                            <a href="{% url 'delete_series' series.pk %}" class="btn btn-danger badge editBtn" data-action="delete">Delete</a>
+                        </div>
+                        {% endif %}
+
+                        <div class="fw-bold text-uppercase">
+                            <span class="audio_title">{{ series.title }}</span>
+                            <span class="timestamp">- {{ series.date|date:"jS F Y" }}</span>
+                            
+                        </div>
+                            
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- AUDIO LIST -->
+        <div class="card bg-transparent sermon-section border-0">
+
+            <!-- SERIES COVER IMAGE -->
+            {% if series.image %}
+                <div class="overflow-hidden w-100 rounded-2" style="height: 120px;">
+                    <img src="{{ series.image.url }}" alt="{{ series.title }}" class="w-100 h-100" style="object-fit: cover;">
+                </div>
+            {% else %}
+                <div class="overflow-hidden w-100 rounded-2" style="height: 120px;">
+                    <img src="{% static 'images/banner.png' %}" alt="Default" class="w-100 h-100" style="object-fit: cover;">
+                </div>
+            {% endif %}
+                
+            <div class="card-body px-0">
+                {% for sermon in series.sermons.all %}
+                <div class="text-center audio_section mb-3">
+                    <h6 class="text-capitalize fw-bold audio_text">
+                        {{ sermon.title }} {% if sermon.part %} - {{ sermon.part }}{% endif %} {% if sermon.pastor_name %} - Pst {{ sermon.pastor_name }}{% endif %}
+                    </h6>
+                    <div class="audio-wrapper">
+                        <audio controls class="player w-100">
+                            <source src="{{ sermon.audio.url }}" type="audio/mpeg">
+                            Your browser does not support the audio element.
+                        </audio>
+                    </div>
+                    
+                    {% if request.user.is_authenticated and request.user.is_superuser %}
+                    <div class="btn-group mt-3"  onclick="event.stopPropagation();">
+                        <a href="{% url 'edit_audio' sermon.pk %}" class="btn btn-secondary badge editBtn" data-action="edit">Edit</a>
+                        <a href="{% url 'delete_audio' sermon.pk %}" class="btn btn-danger badge editBtn" data-action="delete">Delete</a>
+                    </div>
+                    {% endif %}
+                </div>
+                {% empty %}
+                <div class="text-muted text-center py-3">No sermons audio uploaded yet.</div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    {% empty %}
+    <p class="text-center text-muted">No audio sermons uploaded yet.</p>
+{% endfor %}
+<script>
+    // <!-- Plyr JS -->
+    document.addEventListener('DOMContentLoaded', () => {
+        const players = Plyr.setup('.player');
+    });
+
+    // <!-- ! TO STOP THE CURRENT AUDIO PLAYING AND PLAY THE ONE YOU CLICKED ON -->
+    document.addEventListener('DOMContentLoaded', () => {
+        const players = Plyr.setup('.player', {
+            controls: ['play', 'progress', 'current-time', 'mute', 'volume', 'settings'],
+        });
+
+        // Prevent multiple audios from playing
+        players.forEach(player => {
+            player.on('play', () => {
+                players.forEach(other => {
+                    if (other !== player) {
+                        other.pause();
+                    }
+                });
+            });
+        });
+    });
+</script>

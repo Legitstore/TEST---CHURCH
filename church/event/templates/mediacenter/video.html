@@ -1,0 +1,43 @@
+{% load static %}
+
+ {% for video in videos %}
+    <div class="col-lg-4 col-md-6 col-sm-12 mb-3" style="cursor: pointer;">
+        <div class="card bg-transparent video_sermon border-"
+            onclick="window.open('{{ video.watch_link|default_if_none:'#' }}',  '_blank')">
+            <div class="overflow-hidden w-100 bg-dark rounded-top-2 rounded-bottom-0"
+                style="height: 150px; ">
+                <video class="h-100 w-100 " autoplay muted loop playsinline
+                    style="object-fit: cover;">
+
+                    {% if video.video %}
+                        <source src="{{ video.video.url }}" type="video/mp4" />
+                    {% else %}
+                        <source src="{% static 'videos/default_fallback.mp4' %}" type="video/mp4" />
+                    {% endif %}
+                </video>
+
+                
+            </div>
+            <div class="text-center p-3">
+                <h6 class="text-capitalize fw-bold audio_text">
+                    {{ video.title }} {% if video.preacher %} - Pst {{ video.preacher }}{% endif %}
+                </h6>
+                <div class="btngroup mt-3" onclick="event.stopPropagation();">
+                    <a href="{{ video.watch_link|default:'#' }}" class="btn btn-outline-danger" target="_blank">Watch Now</a>
+                    
+                    {% if request.user.is_authenticated and request.user.is_superuser %}
+                    <div class="btn-group">
+                        <a href="{% url 'edit_tube' video.pk %}" class="btn btn-secondary editBtn" data-action="edit">Edit</a>
+
+                        <a href="{% url 'delete_tube' video.pk %}" class="btn btn-outline-danger editBtn" data-action="delete">Delete</a>
+                        
+                    </div>
+                    {% endif %}
+                </div>
+                
+            </div>
+        </div>
+    </div>
+{% empty %}
+    <p class="text-center text-muted">No video sermons uploaded yet.</p>
+{% endfor %}

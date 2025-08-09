@@ -1,0 +1,156 @@
+{% extends "base/base.html" %}
+{% load user_extras %}
+{% load static %}
+{% block title %} Search {% endblock title %}
+
+{% block content %}
+
+<main class="">
+    {% include "inc/sidebar.html" %}
+
+    <!-- RIGHT SIDE CONTENT -->
+    <section class="rightbar">
+        {% include "inc/header.html" %}
+        <!--  -->
+        <div class="container-lg p-3">
+            <article id="dashboard_content" class="content_section">
+                {% if search_query %}
+                <div class="card border-0 shadow table_card mt-2 pb-5 position-relative" style="height: 90vh;">
+
+                    <h3 class="card-header z-3 table_card_header shadow text-capitalize text-center">
+                        Search result list
+                    </h3>
+                    <div class="card-body">
+                        {% if church_mem_results or contact_results %}
+
+                            {% if church_mem_results %}
+                                <table class="table table-striped table-hover table-info text-center table-bordered table-striped-columns z-1">
+                                    <tbody>
+                                        
+                                            {% for member in church_mem_results %}
+                                            <tr class="clickable-row" data-href="#">
+                                            
+                                                <th scope="row">
+                                                    <div class="table_img">
+                                                        {% if member.image %}
+                                                            <img src="{{ member.image.url }}" width="40" height="40" class="user_img rounded-circle" alt="User Image">
+                                                        {% else %}
+                                                            {% with member.first_name|first|upper as initial %}
+                                                                {% with initial|bg_color as colors %}
+                                                                    <div class="user_img_placeholder rounded-circle d-flex align-items-center justify-content-center"
+                                                                        style="width: 40px; height: 40px; background-color: {{ colors.bg }}; color: {{ colors.fg }}; font-weight: bold; font-size: 25px;">
+                                                                        {{ initial }}
+                                                                    </div>
+                                                                {% endwith %}
+                                                            {% endwith %}
+                                                        {% endif %}
+                                                    </div>
+
+                                                </th>
+
+                                                
+                                                <td class="text-capitalize">{{ member.first_name }}</td>
+                                                <td class="text-capitalize">{{ member.last_name }}</td>
+                                                <td class="text-capitalize">{{ member.title }}</td>
+                                                <td class="text-capitalize">{{ member.position }}</td>
+                                                <td class="text-capitalize">{{ member.gender }}</td>
+                                                <td class="text-capitalize">{{ member.phone }}</td>
+                                            </tr>
+                                            {% endfor %}
+                                        
+                                    </tbody>
+                                </table>
+                            {% endif %}
+
+                           <!-- CONTACT SEARCH RESULT -->
+                            {% if contact_results %}
+                                <div class="row g-3">  
+                                    {% for msg in contact_results %}
+                                        <div class="col-md-6 col-sm-12 mb-1">
+                                            <div class="card my-2 border-0 shadow">
+                                                <div class="card-body">
+                                                    <div class="d-flex mb-3 align-items-center justify-content-between">
+                                                        <div class="fw-bold"> <span class="text-dark fw-bold"></span> {{ msg.name|default:msg.phone }}</div>
+                                                        <div class="number my-1 text-muted my- border-bottom">
+                                                            <span>Subject: </span>
+                                                            <span class="text-dark text-muted fw-bold">{{ msg.subject }}</span>
+                                                        </div>
+                                                    </div>
+
+
+
+                                                    <div>{{ msg.content|safe }}</div>
+
+
+                                                    <div class="mt-3 w-100 border-top" id="msg_contact" style="overflow-x: auto; font-size: 13px;">
+
+                                                        <div class="d-flex align-items-">
+                                                            <div class="d-flex align-items-start flex-column">
+
+                                                                <div class="email my-1 text-muted my-2">
+                                                                    <small>Gender: </small>
+                                                                    <small class="text-dark fw-bold">{{ msg.gender }}</small>
+                                                                </div>
+
+                                                                <div class="number my-1 text-muted my-2">
+                                                                    <small>State: </small>
+                                                                    <small class="text-dark fw-bold">{{ msg.state }}</small>
+                                                                </div>
+
+                                                                <div class="email my-1 text-muted my-2">
+                                                                    <small>City: </small>
+                                                                    <smalll class="text-dark fw-bold">{{ msg.city }}</smalll>
+                                                                </div>
+
+                                                            </div>
+
+                                                            <div class="d-flex align-items-start flex-column ms-3">
+                                                                <div class="email my-1 text-muted my-2">
+                                                                    <small>Email Address: </small>
+                                                                    <a class="text-dark fw-bold" href="#">{{ msg.email }}</a>
+                                                                </div>
+
+                                                                <div class="email my-1 text-muted my-2">
+                                                                    <small>Region: </small>
+                                                                    <small class="text-dark fw-bold">{{ msg.region }}</small>
+                                                                </div>
+
+
+                                                                <div class="number my-1 text-muted my-2">
+                                                                    <small>Tel No: </small>
+                                                                    <a class="text-dark fw-bold" href="#">{{ msg.phone }}</a>
+                                                                </div>
+                                                            </div>                   
+                                                        </div>
+                                                        
+                                                        <div class="timestamp my-1 d-flex justify-content-end">
+                                                            
+                                                            {% comment %} <small class="text-muted pe-1">Date:</small>  {% endcomment %}
+                                                            <small class="text-muted timestamp " style="font-size: 12px;" data-timestamp="{{ msg.created_at|date:'c' }}"></small>
+
+                                                        </div> 
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+
+                        {% else %}
+                            <div class="text-center py-3">
+                                <span>No search results found.</span>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+            </article>
+        </div>
+    </section>
+</main>
+    
+
+
+{% endblock content %}

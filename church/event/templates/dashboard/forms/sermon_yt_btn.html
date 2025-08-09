@@ -1,0 +1,28 @@
+{% load static %}
+<!-- ?SERMON YOUTUBE FORM -->
+<div class="card card_content" id="sermon_yt_btn" style="height: 80vh; display: none;">
+    <h3 class="card-header text-capitalize text-center">YouTube sermon form</h3>
+    <div class="card-body">
+        <form action="" method="post"  enctype="multipart/form-data">
+             {% csrf_token %}
+            <div class="mb-3">
+                <span>Video Title</span>
+                {{ tube_form.title }}
+            </div>
+            <div class="mb-3">
+                <span>Upload Short Video Clip</span>
+                {{ tube_form.video }}
+            </div>
+            
+            <div class="mb-3">
+                <span>Upload Link</span>
+                {{ tube_form.watch_link }}
+            </div>
+
+            <div class="mb-3 w-100">
+                <button type="submit"  name="submit_youtube" class="w-100 btn btn-secondary">Upload
+                    Video</button>
+            </div>
+        </form>
+    </div>
+</div>

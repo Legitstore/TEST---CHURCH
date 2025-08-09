@@ -1,0 +1,25 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block title %} Home {% endblock title %}
+{% block content %}
+
+        
+
+    {% include "inc/navbar.html" %}
+    {% include "layout/carousel.html" %}
+    {% include "layout/chat.html" %}
+    {% include "layout/footer_index.html" %}
+
+       {% comment %} <script>
+        document.getElementById('btnOpenLoginForm').addEventListener('click', function () {
+            const url = this.getAttribute('data-url');  // Get the Django-generated URL
+            fetch(url)
+                .then(response => response.text())
+                .then(html => {
+                    document.getElementById('modalContainer').innerHTML = html;
+                    document.getElementById('loginModal').style.display = 'flex';
+                });
+        });
+
+        </script> {% endcomment %}
+{% endblock content %}

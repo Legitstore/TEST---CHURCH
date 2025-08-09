@@ -1,0 +1,88 @@
+{% extends "base/base.html" %}
+{% load static %}
+{% block title %} Admin Dashboard {% endblock title %}
+
+{% block content %}
+    <main class="">
+        {% include "inc/sidebar.html" %}
+
+        <!-- RIGHT SIDE CONTENT -->
+        <section class="rightbar">
+            {% include "inc/header.html" %}
+            <!--  -->
+            <div class="container-lg p-3">
+                <article id="dashboard_content" class="content_section">
+                    <!-- <div class="">Dashboard Analytics</div> -->
+                    <!-- SLUG LINK -->
+                    <div class="mt-  d-flex align-items-center border-bottom ">
+                        <a href="{% url 'dashboard' %}" class="right_text mx-2">
+                            <span class="bi bi-house-door-fill"></span>
+                            
+                            <span class=""> Dashboard Analytics</span>
+                        </a>
+                        /
+                        <a href="{% url 'messages' %}" class="right_text mx-2">
+                            <span class="bi-envelope-fill"></span>
+                            
+                            <span class="">Messages</span>
+                        </a>
+                    </div>
+
+
+                    <div class="form_notify">   
+                        <form action="#" class="">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <div class="d-flex flex-wrap align-items-end">
+                                        <div class="mx-1 mb-2">
+                                            <a href="#" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="all">All Type</a>
+                                        </div>
+                                        <div class="mx-1 mb-2">
+                                            <a href="#" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="alert">Transactions</a>
+                                        </div>
+                                        <div class="mx-1 mb-2">
+                                            <a href="#" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="subscription">Subscription</a>
+                                        </div>
+                                        <div class="mx-1 mb-2">
+                                            <a href="#" class="btn btn-sm btn-outline-secondary filter-btn" data-filter="new alert">new</a>
+                                        </div>
+                                        <div class="mx-1 mb-2">
+                                            <label class="form-label mb-0">From</label>
+                                            <input type="date" id="date-from" class="form-control form-control-sm">
+                                        </div>
+                                        <div class="mx-1 mb-2">
+                                            <label class="form-label mb-0">To</label>
+                                            <input type="date" id="date-to" class="form-control form-control-sm">
+                                        </div>
+                                        <div class="mx-1 mb-2">
+                                            <button type="button" id="date-filter-btn" class="btn btn-sm btn-outline-secondary">Filter by Date</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="form_wrap ">
+                        <div class="row justify-content-center">
+                            <div class="col-lg-12 col-md-">
+                                <div class="row g-1 ">
+
+                                    
+                                    <!-- ? LEFT SIDE -->
+                                    {% include "dashboard/partial/msg_left.html" %}
+                                    
+                                    <!-- ! RIGHT SIDE -->
+                                    {% include "dashboard/partial/msg_right.html" %}
+                                    
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </article>
+            </div>
+        </section>
+    </main>
+    
+{% endblock content %}

@@ -1,0 +1,14 @@
+
+
+<form method="post"  action="{% url 'delete_note' note.pk %}">
+    {% csrf_token %}
+
+    <div class="alert alert-secondary text-center" role="alert">
+        <h5 class="mb-3">Are you sure you want to delete {{ note.message }} ?</h5>
+    </div>
+
+
+    <div class="mb-3 mt-3 w-100">
+        <button type="submit" class="w-100 btn btn-secondary">Confirm</button>
+    </div>
+</form>

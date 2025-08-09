@@ -1,0 +1,46 @@
+
+
+{% load static %}
+<div class="about_members about_members_minister">
+    <div class="text-center">
+        <mark class="text-center text-uppercase fs-4 fw-bold"
+            style="letter-spacing: 0.1rem;">
+            Ministers
+        </mark>
+    </div>
+
+    <div class="pt-4 pb-5">
+        <div class="row g-3 justify-content-center">
+
+            {% for member in pastors %}
+                <div class="col-md-6 col-sm-6 mb-1">
+                    <div
+                        class="card bg-transparent overflow-hidden border-0  d-flex align-items-center flex-column">
+                        <div class="shadow minister_card">
+                            <div class="cad-body minister_card_body zoom-img">
+                                <div class="minister_card_body_inner">
+                                    {% if member.image %}
+                                    <img src="{{ member.image.url }}" alt=""
+                                        class="w-100 h-100 img_mini zoom-img">
+                                    {% else %}
+                                    <img src="{% static 'images/avatar.png' %}" alt=""
+                                        class="w-100 h-100 img_mini zoom-img">
+                                    {% endif %} 
+                                </div>
+                            </div>
+                        </div>
+                        <div class="py-3">
+                            <h5 class="fw-bold card-title text-secondary">
+                                {{ member.first_name|capfirst }} {{ member.last_name|capfirst }}
+                            </h5>
+                            <p class="card-text">{{ member.title|capfirst }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-muted">No pastors found.</p>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>

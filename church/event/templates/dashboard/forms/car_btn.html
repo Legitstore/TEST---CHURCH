@@ -1,0 +1,54 @@
+{% load static %}
+<!-- ? CAROUSEL FORM -->
+<div class="card card_content" id="car_btn" style="height: 80vh; display: none;">
+    <h3 class="card-header text-capitalize text-center">carousel form</h3>
+    <div class="card-body">
+
+         <form action="#" method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+                <span>Text content on display (1)</span>
+                {{ carousel_form.text1 }}
+            </div>
+            <div class="mb-3">
+                <span>Text content on display (2)</span>
+                {{ carousel_form.text2 }}
+            </div>
+            <div class="mb-3">
+                <span>Upload video / image</span>
+                {% if carousel_form.media %}
+                    {{ carousel_form.media }}
+                {% else %}
+                    <input type="file" class="form-control border-secondary" name="media">
+                {% endif %}
+            </div>
+
+            <div class="mb-3 w-100">
+                <button type="submit" class="w-100 btn btn-secondary" name="submit_carousel">
+                    Upload Carousel
+                </button>
+            </div>
+        </form>
+
+        {% comment %} <form action="#" method="post">
+            <div class="mb-3">
+                <span>Text content on display (1)</span>
+                <input type="text" class="form-control border-secondary" placeholder="first content">
+            </div>
+            <div class="mb-3">
+                <span>Text content on display (2)</span>
+                <input type="text" class="form-control border-secondary" placeholder="second content">
+            </div>
+            <div class="mb-3">
+                <span>Upload video / image</span>
+                <input type="file" class="form-control border-secondary">
+            </div>
+
+            <div class="mb-3 w-100">
+                <button type="submit" class="w-100 btn btn-secondary">
+                    Upload Carousel
+                </button>
+            </div>
+        </form> {% endcomment %}
+    </div>
+</div>

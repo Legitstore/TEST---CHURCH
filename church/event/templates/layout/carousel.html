@@ -1,0 +1,74 @@
+ <!-- ? CAROUSEL -->
+{% load static %}
+<div id="carouselExampleAutoplaying" class="carousel slide z-1 custom_carousel" data-bs-ride="carousel">
+    <div class="carousel-inner">
+        {% if carousel_items %}
+            {% for item in carousel_items %}
+                <div class="carousel-item {% if forloop.first %}active{% endif %}" data-bs-interval="4000">
+                     {% if item.is_video %}
+                        <video class="d-block w-100" autoplay muted loop playsinline>
+                            <source src="{{ item.media.url }}" type="video/mp4" />
+                        </video>
+                    {% elif item.is_image %}
+                        <img src="{{ item.media.url }}" class="d-block w-100" alt="Carousel image">
+                    {% endif %}
+                    <div class="carousel-caption">
+                        <h2 class="carousel_text bounce-letters">{{ item.text1|capfirst }}</h2>
+                        <br>
+                        <h2 class="text-warning animated_text delay-1 carousel_text" style="letter-spacing: 2px;">
+                            {{ item.text2 }}
+                        </h2>
+
+                        {% if request.user.is_authenticated and request.user.is_superuser %}
+                        <div class="btn-group mt-3">
+                            <a href="{% url 'edit_carousel_item' item.pk %}" class="btn btn-success editBtn" data-action="edit" >Edit</a>
+                            <a href="{% url 'delete_carousel_item' item.pk %}" class="btn btn-danger editBtn" data-action="delete">Delete</a>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+                    {% endfor %}
+            {% else %}
+            <!-- No items in the carousel -->
+            <!-- You can leave this empty or show a message -->
+            <!-- Default fallback image -->
+            <div class="carousel-item active">
+                <img src="{% static 'images/banner.png' %}" class="d-block w-100" alt="Default carousel image">
+                <div class="carousel-caption">
+                    <h2 class="carousel_text bounce-letters">Welcome</h2>
+                    <h2 class="text-warning animated_text delay-1 carousel_text" style="letter-spacing: 2px;">
+                        Start adding image or video carousel items!
+                    </h2>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+    
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleAutoplaying"
+        data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleAutoplaying"
+        data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+    </button>
+</div>
+
+<script>
+    document.querySelectorAll('.bounce-letters').forEach(el => {
+        const text = el.textContent.trim();
+        el.textContent = ''; // Clear old text
+
+        [...text].forEach((char, i) => {
+            const span = document.createElement('span');
+            span.innerHTML = (char === ' ') ? '&nbsp;' : char;
+            span.style.display = 'inline-block';
+            span.style.animation = 'bounceFromTop 0.6s ease-out both';
+            span.style.animationDelay = `${i * 0.05}s`;
+            el.appendChild(span);
+        });
+    });
+
+</script>

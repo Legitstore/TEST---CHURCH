@@ -1,0 +1,84 @@
+{% load static %}
+
+
+<div class="card card_content sermon_card" id="sermon_aud_btn" style="height: 80vh; display: none; ">
+    <h3 class="card-header text-capitalize text-center">Create Sermon Series</h3>
+    <div class="card-body">
+        <div class="accordion" id="accordionExample">
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        Create Sermon Series
+                        <i class="bi bi-caret-down-fill fs-4 ms-auto icon-toggle"></i>
+                    </button>
+                </h2>
+                <div id="collapseOne" class="accordion-collapse collapse show" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <form action="" method="post"  enctype="multipart/form-data">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <span>Sermon Tile</span>
+                                {{ series_form.title }}
+                            </div>
+                            <div class="mb-3">
+                                <span>Select Sermon Date</span>
+                                {{ series_form.date }}
+                            </div>
+                            <div class="mb-3">
+                                <span>Upload Sermon Image</span>
+                                {{ series_form.image }}
+                            </div>
+                            <button type="submit" name="submit_series" class="btn btn-secondary w-100">Submit</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        Upload Sermon Audio
+                        <i class="bi bi-caret-down-fill fs-4 ms-auto icon-toggle"></i>
+                    </button>
+                </h2>
+                <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                    <div class="accordion-body">
+                        <form action=""  method="post" enctype="multipart/form-data">
+                            {% csrf_token %}
+
+                            <div class="mb-3">
+                                <span>Select Sermon Series</span>
+                                {{ audio_form.series }}
+                            </div>
+
+
+                            <div class="mb-3">
+                                <span>Audio Title</span>
+                                {{ audio_form.title }}
+                            </div>
+
+                            <div class="mb-3">
+                                <span>Upload Audio</span>
+                                {{ audio_form.audio }}
+                            </div>
+                            <div class="mb-3">
+                                <span>Pastor Name</span>
+                                {{ audio_form.pastor_name }}
+                            </div>
+                            <div class="mb-3">
+                                <span>Part</span>
+                                {{ audio_form.part }}
+                            </div>
+
+                            <div class="mb-3">
+                                <button type="submit" name="submit_audio" class="btn btn-secondary w-100">Upload Sermon</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>

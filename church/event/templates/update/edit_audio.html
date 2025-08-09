@@ -1,0 +1,32 @@
+
+{% if audio %}
+<form action="{% url 'edit_audio' audio.pk %}" class="sermon-forms" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="mb-3"><span>Select Sermon Series</span>{{ audio_form.series }}</div>
+
+    <div class="mb-3"><span>Audio Title</span>{{ audio_form.title }}</div>
+
+    <div class="mb-3">
+        {% if audio.audio %}
+            <div class="mb-2">
+                <strong>Current Audio:</strong>
+                <audio controls class="w-100">
+                    <source src="{{ audio.audio.url }}" type="audio/mpeg">
+                    Your browser does not support the audio element.
+                </audio>
+            </div>
+        {% endif %}
+
+        {{ audio_form.audio }}
+    </div>
+
+    <div class="mb-3"><span>Pastor Name</span>{{ audio_form.pastor_name }}</div>
+
+    <div class="mb-3"><span>Part</span>{{ audio_form.part }}</div>
+
+    
+
+    <button type="submit" class="btn btn-secondary w-100">Update Sermon</button>
+</form>
+{% endif %}

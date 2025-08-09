@@ -1,0 +1,20 @@
+
+
+{% if posts %}
+
+
+
+<form action="{% url 'edit_post' posts.pk %}" method="post" >
+    {% csrf_token %}
+    {{ about_form.media }}
+    
+    <div class="mb-3"><span>About Text content</span>{{ about_form.content }}</div>
+    <div class="mb-3"><span>Resident Pastor's Name</span>{{ about_form.pastor_name }}</div>
+
+    <div class="mb-3 w-100">
+        <button type="submit" class="w-100 btn btn-secondary">Update Post</button>
+    </div>
+</form>
+
+{% endif %}
+

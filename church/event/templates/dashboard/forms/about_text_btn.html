@@ -1,0 +1,24 @@
+{% load static %}
+
+<div class="card  audio_card card_content" id="about_text_btn" style="height: 80vh; display: none;">
+    <h3 class="card-header text-capitalize text-center">About Ovwor Text form</h3>
+    <div class="card-body">
+        <form action="#" method="post">
+            {% csrf_token %}
+            {{ about_form.media }}
+            <div class="mb-3">
+                <span>About Text content</span>
+                {{ about_form.content }}
+            </div>
+            <div class="mb-3">
+                <span>Resident Pastor's Name</span>
+                {{ about_form.pastor_name }}
+            </div>
+
+            <div class="mb-3 w-100">
+                <button type="submit" name="submit_about"
+                    class="w-100 btn btn-secondary">Post</button>
+            </div>
+        </form>
+    </div>
+</div>

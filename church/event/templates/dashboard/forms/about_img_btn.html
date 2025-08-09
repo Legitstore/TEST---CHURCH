@@ -1,0 +1,48 @@
+{% load static %}
+<!-- ?ABOUT ELDERS AND PASTORS IMG FORM -->
+<div class="card card_content audio_card" id="about_img_btn" style="height: 80vh; display: none;">
+    <h3 class="card-header text-capitalize text-center">About Ovwor Image form</h3>
+    <div class="card-body">
+
+         <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="mb-3">
+                <span>First Name</span>
+                {{ member_form.first_name }}
+            </div>
+            <div class="mb-3">
+                <span>Last Name</span>
+                {{ member_form.last_name }}
+            </div>
+            <div class="mb-3">
+                <span>Title</span>
+                {{ member_form.title }}
+            </div>
+            <div class="mb-3">
+                <span>Gender</span>
+                {{ member_form.gender }}
+            </div>
+            <div class="mb-3">
+                <span>Phone</span>
+                {{ member_form.phone }}
+            </div>
+            <div class="mb-3">
+                <span>Upload Image</span>
+                {{ member_form.image }}
+            </div>
+
+            <div class="mb-3">
+                <span>Is Workers <br> If Yes check the box / No</span>
+                {{ member_form.is_worker }}
+            </div>
+            <div class="mb-3">
+                <span>Position</span>
+                {{ member_form.position }}
+            </div>
+
+            <div class="mb-3 w-100">
+                <button type="submit" name="submit_member" class="w-100 btn btn-secondary">Upload</button>
+            </div>
+        </form>
+    </div>
+</div>

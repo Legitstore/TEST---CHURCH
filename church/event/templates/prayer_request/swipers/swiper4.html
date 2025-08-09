@@ -1,0 +1,90 @@
+<div class="change_bg swiper ">
+    <div class="pray_home">
+        <div class="pray_home_text">
+            <h3 class="text-capitalize">Join Us This sunday</h3>
+            <span class="">7:30 AM - 10:30 AM</span>
+        </div>
+    </div>
+
+    <div class="">
+        <div class="row g-1 justify-content-center">
+            <div class="col-lg-10 col-sm-12">
+                <div class="card border-0 bg-transparent">
+                    <div class="card-body">
+                        <div class="wrap">
+                            <div class="mb-3">
+                                <div class="text">
+                                    Give us your email address*
+                                </div>
+                            </div>
+
+
+                            <div class="pb-4">
+                                {{ prayer_form.email }}
+                                {% if prayer_form.email.errors %}
+                                    <div class="error-msg text-danger small mt-1">
+                                        {{ prayer_form.email.errors }}
+                                    </div>
+                                {% endif %}
+                                <div class="error-msg text-danger small mt-1">
+                                    This field is required.
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn_wrap">
+
+                            <div class="">
+                                <div class="">
+                                    <button class="btn rounded-1 btn-secondary fs-4 fw-bold" type="button">
+                                        Ok
+                                    </button>
+                                    <small class="fw-bold ms-3">Press Enter 
+                                        <span class="fs-5">↵</span>
+                                    </small>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center justify-content-end w-100 position-relative mt-4 pt-5">
+                                <div class="btn-group">
+                                    <button class="btn btn-secondary btn-sm" type="button">
+                                        <div class="bi bi-chevron-up"></div>
+                                    </button>
+
+                                    <button class="btn btn-secondary btn-sm border-start" type="button">
+                                        <div class="bi bi-chevron-down"></div>
+                                    </button>
+                                </div>
+
+                                <div class="ms-1">
+                                    <a href="#" class="btn btn-secondary btn-sm">Powered by ......</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="btn_wrap_small mt-5 pt-5">
+                            <div class="d-flex align-items-center w-100 position-relative">
+                                <div class="me-2">
+                                    <button class="btn rounded-1 btn-secondary fs-4 fw-bold" type="button">
+                                        <div class="bi bi-chevron-left"></div>
+                                    </button>
+                                    
+                                </div>
+                                <div class="w-100">
+                                    <button class="w-100 btn rounded-1 btn-secondary fs-4 fw-bold" type="button">Ok</button>
+                                    
+                                </div>
+                            </div>
+                            <div class="text-center pt-3">
+                                <small class="">Powered by 
+                                    <span class="border-bottom border-bottom-danger">.......</span>
+                                </small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>

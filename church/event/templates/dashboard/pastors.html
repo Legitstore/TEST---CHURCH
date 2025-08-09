@@ -1,0 +1,115 @@
+{% extends "base/base.html" %}
+{% load user_extras %}
+{% load static %}
+{% block title %} Admin Dashboard {% endblock title %}
+
+{% block content %}
+    <main class="">
+        {% include "inc/sidebar.html" %}
+
+        <!-- RIGHT SIDE CONTENT -->
+        <section class="rightbar">
+            {% include "inc/header.html" %}
+            <!--  -->
+            <div class="container-lg p-3">
+                <article id="dashboard_content" class="content_section">
+                    <!-- <div class="">Dashboard Analytics</div> -->
+                    <!-- SLUG LINK -->
+                    <div class="mt-  d-flex align-items-center border-bottom ">
+                        <a href="{% url 'dashboard' %}" class="right_text mx-2">
+                            <span class="bi bi-house-door-fill"></span>
+                            
+                            <span class=""> Dashboard Analytics</span>
+                        </a>
+                        /
+                        <a href="{% url 'pastors' %}" class="right_text mx-2">
+                            <span class="fa fa-user-tie"></span>
+                            
+                            <span class=""> Pastor's List</span>
+                        </a>
+                    </div>
+
+                    <div class="card border-0 shadow table_card mt-2 position-relative">
+
+                        <h3 class="card-header z-3 table_card_header shadow text-capitalize text-center">
+                            all pastor's list - <strong class="text-success">( {{ pastor_count }} )</strong>
+                        </h3>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table table-striped table-hover table-info text-center table-bordered table-striped-columns z-1">
+                                    <thead class="table-dark">
+                                        <tr>
+                                            <th scope="col" class="text-start">
+                                                <input type="checkbox" class="form-check" id="select-all">
+                                            </th>
+                                            <th scope="col" class="">Image</th>
+                                            <th scope="col">First</th>
+                                            <th scope="col">Last</th>
+                                            <th scope="col">Title</th>
+                                            <th scope="col">Gender</th>
+                                            <th scope="col">Phone No.</th>
+                                            {% if request.user.is_authenticated and request.user.is_superuser %}
+                                            <th scope="col">Action</th>
+                                            {% endif %}
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for member in pastors %}
+                                        <tr class="clickable-row" data-href="#">
+                                            <th scope="row">
+                                                <input type="checkbox" class="form-check row-checkbox">
+                                            </th>
+                                            <th scope="row">
+                                                <div class="table_img">
+                                                    {% comment %} {% if member.image %}
+                                                        <img src="{{ member.image.url }}" a width="40" height="40" class="user_img rounded-circle">
+                                                    {% else %}
+                                                        <img src="{% static 'images/avatar.png' %}"  width="40" height="40" class="user_img rounded-circle">
+                                                    {% endif %} {% endcomment %}
+                                                    {% if member.image %}
+                                                        <img src="{{ member.image.url }}" width="40" height="40" class="user_img rounded-circle" alt="User Image">
+                                                    {% else %}
+                                                        {% with member.first_name|first|upper as initial %}
+                                                            {% with initial|bg_color as colors %}
+                                                                <div class="user_img_placeholder rounded-circle d-flex align-items-center justify-content-center"
+                                                                    style="width: 40px; height: 40px; background-color: {{ colors.bg }}; color: {{ colors.fg }}; font-weight: bold; font-size: 25px;">
+                                                                    {{ initial }}
+                                                                </div>
+                                                            {% endwith %}
+                                                        {% endwith %}
+                                                    {% endif %}
+                                                </div>
+
+                                            </th>
+
+                                            <td class="text-capitalize">{{ member.first_name }}</td>
+                                            <td class="text-capitalize">{{ member.last_name }}</td>
+                                            <!-- <td>Resident Pastor</td> -->
+                                            <td class="text-capitalize">{{ member.title }}</td>
+                                            <td class="text-capitalize">{{ member.gender }}</td>
+                                            <td class="text-capitalize">{{ member.phone }}</td>
+
+                                            {% if request.user.is_authenticated and request.user.is_superuser %}
+                                            <td>
+                                                <div class="btn-group">
+                                                    <a href="{% url 'edit_member' member.pk %}" class="btn btn-sm btn-outline-secondary editBtn" data-action="edit">Edit</a>
+                                                    <a href="{% url 'delete_member' member.pk %}" class="btn btn-sm btn-outline-danger editBtn" data-action="delete">Delete</a>
+                                                </div>
+                                            </td>
+                                            {% endif %}
+                                        </tr>
+                                        {% empty %}
+                                            <p>No new members</p>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </article>
+            </div>
+        </section>
+    </main>
+    
+{% endblock content %}

@@ -1,0 +1,23 @@
+
+
+
+<form method="post"  action="{% url 'delete_carousel_item' item.pk %}">
+    {% csrf_token %}
+
+    <div class="alert alert-secondary text-center" role="alert">
+        <h5 class="mb-3">Are you sure you want to delete Details ?</h5>
+    </div>
+
+    {% if item.is_video %}
+        <video class="d-block w-100" autoplay muted loop playsinline>
+            <source src="{{ item.media.url }}" type="video/mp4" />
+        </video>
+    {% elif item.is_image %}
+        <img src="{{ item.media.url }}" class="d-block w-100" alt="Carousel image">
+    {% endif %}
+    
+
+    <div class="mb-3 mt-3 w-100">
+        <button type="submit" class="w-100 btn btn-secondary">Confirm</button>
+    </div>
+</form>
