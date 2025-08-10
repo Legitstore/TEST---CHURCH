@@ -1,10 +1,7 @@
 {% load static %}
 <header class="d-flex align-items-center justify-content-between p-3 text-white shadow">
     <div class="header_left d-flex align-items-center">
-        {% comment %} <div class="close_icon" id="sidebarToggle">
-            <div class="bi bi-list"></div>
-            <div class="bi bi-x-lg d-none"></div>
-        </div> {% endcomment %}
+        
         <div class="close_icon" id="sidebarToggle">
             <div id="iconOpen" class="bi bi-chevron-double-left"></div>
             <div id="iconClose" class="bi bi-chevron-double-right d-none"></div>
@@ -29,17 +26,11 @@
 
         <div class="user_info d-flex align-items-center ms-3">
             <div class="position-relative mx-3" style="cursor: pointer;">
-                <!-- <a href="#" class="bi bi-bell tag_bell"></a> -->
-                <i class="bi bi-bell ms-3"></i>
-                
+                <a href="{% url 'notifications' %}" class="bi bi-bell tag_bell text-white"></a>
                 {% if notify_count > 0 %}
                     <span class="count"  id="total_counting">{{ notify_count }}</span>
                 {% endif %}
             </div>
-            {% comment %} <div class="user_img d-flex align-items-center">
-                <img src="{% static 'images/avatar.png' %}" width="30" alt="" class="user_avatar rounded-circle">
-                <span class="user_name ms-2">{{ request.user.username }}</span>
-            </div> {% endcomment %}
 
             <div class="user_img d-flex align-items-center">
                 {% if request.user.profile.image %}

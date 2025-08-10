@@ -34,6 +34,12 @@
                 <span class="nav_text">Pastors</span>
             </a>
         </div>
+        <div class="nav_item mb-2">
+            <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'profile_list' %}active{% endif %}" href="{% url 'profile_list' %}">
+                <span class="nav_icon fa fa-user-tie"></span>
+                <span class="nav_text">Profile List</span>
+            </a>
+        </div>
 
         <div class="nav_item mb-2">
             <a class="nav-link ps-4 {% if request.resolver_match.url_name == 'notifications' %}active{% endif %}" href="{% url 'notifications' %}">

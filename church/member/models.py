@@ -29,12 +29,25 @@ class Profile(models.Model):
     title = models.CharField(max_length=50, null=True, blank=True, choices=TITLE_CHOICES)
     bio = models.CharField(max_length=500, null=True, blank=True)
     gender = models.CharField(max_length=50, null=True, blank=True, choices=GENDER_CHOICES)
-    image = models.ImageField(default='avatar.png', upload_to='pastors_folder/', null=True, blank=True)
+    image = models.ImageField(default='avatar.PNG', upload_to='pastors_folder/', null=True, blank=True)
     phone = models.CharField(max_length=500, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
         return f'Profile of {self.user.username}'
+    
+    @property
+    def imageURL(self):
+        try:
+            url = self.image.url
+        except:
+            url = ""
+        return url  
+    # @property
+    # def imageURL(self):
+    #     if self.image and hasattr(self.image, 'url'):
+    #         return self.image.url
+    #     return ""
     
     def save(self, *args, **kwargs):
         try:
@@ -44,4 +57,5 @@ class Profile(models.Model):
         except Profile.DoesNotExist:
             pass
         super().save(*args, **kwargs)
-    
+
+     

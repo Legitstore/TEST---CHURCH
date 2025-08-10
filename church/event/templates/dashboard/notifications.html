@@ -109,12 +109,3 @@
     </main>
     
 {% endblock content %}
-<script>
-    document.addEventListener("DOMContentLoaded", function() {
-    const urlParams = new URLSearchParams(window.location.search);
-    const phone = urlParams.get("phone");
-    if (phone) {
-        loadThread(phone);
-    }
-});
-</script>

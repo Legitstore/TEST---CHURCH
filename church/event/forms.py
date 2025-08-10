@@ -121,17 +121,17 @@ class VideoSermonForm(forms.ModelForm):
 
 
 class ChurchMemberForm(forms.ModelForm):
-    first_name = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control border-secondary','placeholder': 'First Name'}), required=False)
+    first_name = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control border-secondary','placeholder': 'First Name'}), required=True)
 
-    last_name = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control border-secondary',  'placeholder': 'Last Name'}), required=False)
+    last_name = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control border-secondary',  'placeholder': 'Last Name'}), required=True)
     
     title = forms.ChoiceField(choices=TITLE_CHOICES,widget=forms.Select(attrs={'class': 'form-select order-secondary', 'placeholder': 'Gender'}), required=True)
 
     gender = forms.ChoiceField(choices=GENDER_CHOICES,widget=forms.Select(attrs={'class': 'form-select border-secondary', 'placeholder': 'Gender'}), required=True)
 
-    image = forms.ImageField(widget=CustomClearableFileInput(attrs={'class': 'form-control border-secondary'}), required=False)
+    image = forms.ImageField(widget=CustomClearableFileInput(attrs={'class': 'form-control border-secondary'}), required=True)
 
-    phone = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control border-secondary', 'placeholder': '07028123456'}), required=False)    
+    phone = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control border-secondary', 'placeholder': '07028123456'}), required=True)    
 
     is_worker = forms.BooleanField(widget=forms.CheckboxInput(attrs={'class': 'form-check-input  border-secondary'}), required=False)
 
@@ -165,17 +165,7 @@ class ContactForm(forms.ModelForm):
 class PrayerRequestForm(forms.ModelForm):
     name = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control input_box', 'placeholder': 'Type your answer here...', 'id': 'nameInput'}), required=True)
     content = forms.CharField(widget=forms.Textarea(attrs={'class': 'form-control input_box swipe_textarea', 'placeholder': 'Type your answer here...', 'id': 'nameInput', 'rows': 1}), required=True)
-    # phone = forms.CharField(widget=forms.NumberInput(attrs={'class': 'form-control input_box', 'placeholder': '+234 (0) 7031234567'}), required=True)
-    phone = forms.CharField(
-        widget=forms.TextInput(attrs={
-            'class': 'form-control input_box',
-            'placeholder': '+234 (0) 7031234567',
-            'inputmode': 'numeric',    # shows number keypad on mobile
-            'pattern': '[0-9]+'        # restricts to digits
-        }),
-        required=True
-    )
-
+    phone = forms.CharField(widget=forms.NumberInput(attrs={'class': 'form-control input_box', 'placeholder': '+234 (0) 7031234567'}), required=True)
     email = forms.EmailField(widget=forms.EmailInput(attrs={'class': 'form-control input_box', 'placeholder': 'name@example.com'}), required=True)
     location = forms.CharField(widget=forms.TextInput(attrs={'class': 'form-control input_box', 'placeholder': 'Type your answer here... State, City, Country'}), required=True)
 

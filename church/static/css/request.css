@@ -147,3 +147,16 @@ input.is-invalid {
 .slide-out-left {
     animation: slideOutLeft 0.3s ease forwards;
 } 
+
+
+/* Chrome, Safari, Edge, Opera */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+input[type="number"] {
+    -moz-appearance: textfield;
+}

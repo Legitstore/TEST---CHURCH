@@ -6,15 +6,31 @@ document.addEventListener('DOMContentLoaded', () => {
    
     function openModal(action) {
         const title = document.querySelector("#dynamicModal .modal-title");
+        // if (title) {
+        //     if (action === 'delete') {
+        //         title.textContent = "Delete Details";
+        //     } else if (action === 'view') {
+        //         title.textContent = "View Details";
+        //     } else {
+        //         title.textContent = "Edit Details";
+        //     }else {
+        //         title.textContent = "Profile Details";
+        //     }
+        // }
         if (title) {
             if (action === 'delete') {
                 title.textContent = "Delete Details";
             } else if (action === 'view') {
                 title.textContent = "View Details";
-            } else {
+            } else if (action === 'edit') {
                 title.textContent = "Edit Details";
+            } else if (action === 'profile') {
+                title.textContent = "Profile Details";
+            } else {
+                title.textContent = "Details";
             }
         }
+
     }
 
     function attachFormHandler() {
